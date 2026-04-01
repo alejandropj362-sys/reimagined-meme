@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contáctanos - ACE LUXE Tienda Premium de Tenis. Soporte y atención personalizada.">
+    <title>Contacto • ACE LUXE</title>
+    
+    <script src="https://cdn.tailwindcss.com" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --lime: #a3e635;
+        }
+        
+        body {
+            font-family: 'Poppins', system_ui, sans-serif;
+        }
+        
+        .hero-contact {
+            background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.8)), 
+                              url('https://images.unsplash.com/photo-1558608668-8e4c8f5b6b5e?auto=format&fit=crop&w=2400&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 75vh;
+        }
+        
+        .faq-answer {
+            display: none;
+            transition: all 0.4s ease;
+        }
+        
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+        
+        .faq-question {
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item.open .faq-question {
+            background-color: #18181b;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+
+    <!-- NAVEGACIÓN -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-lime-400 rounded-2xl flex items-center justify-center">
+                    <span class="text-zinc-950 text-3xl font-black">A</span>
+                </div>
+                <div class="text-2xl sm:text-3xl font-bold tracking-tighter">ACE <span class="text-lime-400">LUXE</span></div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="index.html" class="nav-link text-white/80 hover:text-white">TIENDA</a>
+                <a href="sobre-nosotros.html" class="nav-link text-white/80 hover:text-white">SOBRE NOSOTROS</a>
+                <a href="atletas.html" class="nav-link text-white/80 hover:text-white">ATLETAS</a>
+                <a href="contacto.html" class="nav-link text-lime-400 font-semibold">CONTACTO</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="window.location.href='index.html'" 
+                        class="hidden sm:block px-6 py-3 bg-lime-400 hover:bg-amber-300 text-zinc-950 font-semibold rounded-3xl text-sm transition">
+                    IR A TIENDA
+                </button>
+                <button id="hamburger" class="md:hidden text-3xl p-2">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-t border-white/10 py-6">
+            <div class="flex flex-col gap-6 px-6 text-lg font-medium">
+                <a href="index.html" class="mobile-link">TIENDA</a>
+                <a href="sobre-nosotros.html" class="mobile-link">SOBRE NOSOTROS</a>
+                <a href="atletas.html" class="mobile-link">ATLETAS</a>
+                <a href="contacto.html" class="mobile-link text-lime-400">CONTACTO</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-contact flex items-center relative">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 text-center pt-20">
+            <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur px-8 py-3 rounded-3xl mb-8">
+                <span class="text-lime-400">✉️</span>
+                <span class="uppercase tracking-[3px] text-sm font-medium">ESTAMOS PARA AYUDARTE</span>
+            </div>
+            <h1 class="text-5xl sm:text-6xl md:text-7xl font-black tracking-[-5px] leading-none mb-6">
+                CONTÁCTANOS
+            </h1>
+            <p class="max-w-xl mx-auto text-lg sm:text-xl text-white/80">
+                ¿Tienes dudas? ¿Quieres asesoramiento personalizado?<br>
+                Estamos aquí para ayudarte.
+            </p>
+        </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section class="bg-black py-20">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <span class="text-lime-400 tracking-[3px] text-sm">AYUDA</span>
+                <h2 class="text-4xl sm:text-5xl font-bold mt-4">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-4" id="faq-container">
+                <!-- Generado por JS -->
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 py-20">
+        <div class="grid lg:grid-cols-2 gap-16">
+            
+            <!-- Formulario de Contacto -->
+            <div>
+                <h2 class="text-4xl font-bold mb-10">Envíanos un mensaje</h2>
+                <form id="contact-form" class="space-y-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm text-white/70 mb-2">Nombre completo</label>
+                            <input type="text" id="name" required class="w-full bg-zinc-900 border border-white/30 focus:border-lime-400 rounded-3xl px-6 py-4 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-white/70 mb-2">Email</label>
+                            <input type="email" id="email" required class="w-full bg-zinc-900 border border-white/30 focus:border-lime-400 rounded-3xl px-6 py-4 outline-none">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-white/70 mb-2">Asunto</label>
+                        <select id="subject" class="w-full bg-zinc-900 border border-white/30 focus:border-lime-400 rounded-3xl px-6 py-4 outline-none">
+                            <option value="">Selecciona un asunto</option>
+                            <option value="consulta-producto">Consulta sobre un producto</option>
+                            <option value="envio">Información de envíos</option>
+                            <option value="devolucion">Devoluciones y garantías</option>
+                            <option value="asesoramiento">Asesoramiento personalizado</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-white/70 mb-2">Mensaje</label>
+                        <textarea id="message" rows="6" required class="w-full bg-zinc-900 border border-white/30 focus:border-lime-400 rounded-3xl px-6 py-4 outline-none resize-none"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full py-6 bg-lime-400 hover:bg-amber-300 text-zinc-950 font-bold text-xl rounded-3xl transition">
+                        ENVIAR MENSAJE
+                    </button>
+                </form>
+            </div>
+
+            <!-- Información de contacto -->
+            <div class="space-y-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Información de Contacto</h3>
+                    <div class="space-y-8">
+                        <div class="flex gap-5">
+                            <div class="w-12 h-12 bg-lime-400/10 rounded-2xl flex items-center justify-center text-2xl">📍</div>
+                            <div>
+                                <p class="font-medium">Dirección</p>
+                                <p class="text-white/70">Av. Paseo de la Reforma 123<br>Col. Juárez, Ciudad de México</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <div class="w-12 h-12 bg-lime-400/10 rounded-2xl flex items-center justify-center text-2xl">📞</div>
+                            <div>
+                                <p class="font-medium">Teléfono</p>
+                                <p class="text-white/70">+52 (55) 1234-5678</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-5">
+                            <div class="w-12 h-12 bg-lime-400/10 rounded-2xl flex items-center justify-center text-2xl">✉️</div>
+                            <div>
+                                <p class="font-medium">Email</p>
+                                <p class="text-white/70">hola@aceluxe.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Horario de Atención</h3>
+                    <div class="space-y-3 text-white/70">
+                        <p><span class="text-lime-400">Lunes a Viernes:</span> 9:00 - 19:00 hrs</p>
+                        <p><span class="text-lime-400">Sábados:</span> 10:00 - 16:00 hrs</p>
+                        <p><span class="text-lime-400">Domingos:</span> Cerrado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-12 gap-10">
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-lime-400 rounded-2xl flex items-center justify-center">
+                        <span class="text-zinc-950 text-4xl font-black">A</span>
+                    </div>
+                    <span class="text-4xl font-black tracking-tighter">ACE LUXE</span>
+                </div>
+                <p class="text-white/70">Equipamiento de tenis premium para quienes aspiran a la grandeza.</p>
+            </div>
+            
+            <div class="col-span-2 md:col-span-2">
+                <h4 class="font-medium text-sm mb-4">EXPLORA</h4>
+                <ul class="space-y-3 text-sm text-white/70">
+                    <li><a href="index.html" class="hover:text-white">Tienda</a></li>
+                    <li><a href="sobre-nosotros.html" class="hover:text-white">Sobre Nosotros</a></li>
+                    <li><a href="atletas.html" class="hover:text-white">Atletas</a></li>
+                    <li><a href="contacto.html" class="hover:text-white">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-span-2 md:col-span-3">
+                <h4 class="font-medium text-sm mb-4">NEWSLETTER</h4>
+                <div class="flex">
+                    <input id="newsletter-email" type="email" placeholder="tu@email.com" 
+                           class="bg-zinc-900 border border-white/30 focus:border-lime-400 px-5 py-4 rounded-l-3xl text-sm flex-1 outline-none">
+                    <button onclick="subscribeNewsletter()" 
+                            class="bg-lime-400 text-zinc-950 px-8 rounded-r-3xl font-medium">→</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-white/10 text-xs text-white/50 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>© 2026 ACE LUXE. Todos los derechos reservados.</p>
+            <p class="font-mono">MADE WITH 🔥 FOR CHAMPIONS</p>
+        </div>
+    </footer>
+
+    <script>
+        const faqs = [
+            {
+                question: "¿Cuánto tiempo tarda en llegar mi pedido?",
+                answer: "Los envíos nacionales tardan entre 2 y 5 días hábiles. Los envíos internacionales pueden tardar entre 7 y 14 días hábiles dependiendo del país de destino y los procesos de aduana."
+            },
+            {
+                question: "¿Aceptan devoluciones?",
+                answer: "Sí, aceptamos devoluciones dentro de los 30 días posteriores a la recepción del producto. El artículo debe estar en su estado original, sin usar y con el empaque completo."
+            },
+            {
+                question: "¿Ofrecen garantía en las raquetas?",
+                answer: "Todas nuestras raquetas tienen garantía de 1 año contra defectos de fabricación. La garantía no cubre desgaste normal por uso ni daños causados por mal uso del producto."
+            },
+            {
+                question: "¿Puedo personalizar mi raqueta?",
+                answer: "Sí, ofrecemos servicio de personalización en raquetas seleccionadas (grip, peso, encordado y color). Contáctanos para conocer las opciones disponibles y costos adicionales."
+            },
+            {
+                question: "¿Cómo sé qué raqueta es la mejor para mí?",
+                answer: "Puedes agendar una asesoría gratuita con nuestros expertos vía email o WhatsApp. También tenemos una completa guía de compra según tu nivel de juego, estilo y tipo de pista."
+            },
+            {
+                question: "¿Qué métodos de pago aceptan?",
+                answer: "Aceptamos tarjetas de crédito y débito (Visa, Mastercard, American Express), transferencias SPEI, PayPal y Apple Pay."
+            }
+        ];
+
+        function renderFAQs() {
+            const container = document.getElementById('faq-container');
+            container.innerHTML = '';
+
+            faqs.forEach((faq) => {
+                const div = document.createElement('div');
+                div.className = `faq-item bg-zinc-900 rounded-3xl overflow-hidden border border-white/10`;
+                div.innerHTML = `
+                    <button onclick="toggleFAQ(this)" 
+                            class="faq-question w-full px-8 py-6 flex justify-between items-center text-left hover:bg-zinc-800 transition group">
+                        <span class="font-medium text-lg">${faq.question}</span>
+                        <i class="fa-solid fa-chevron-down text-lime-400 text-xl transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-8 pb-8 text-white/80 leading-relaxed">
+                        <p>${faq.answer}</p>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function toggleFAQ(button) {
+            const item = button.parentElement;
+            const isOpen = item.classList.contains('open');
+            
+            // Cerrar todas las demás
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+            
+            // Abrir la seleccionada si no estaba abierta
+            if (!isOpen) {
+                item.classList.add('open');
+            }
+        }
+
+        // Formulario
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Mensaje enviado correctamente!\n\nGracias por contactarnos. Te responderemos en las próximas 24 horas.');
+            this.reset();
+        });
+
+        // Menú móvil
+        document.getElementById('hamburger').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletter-email').value.trim();
+            if (email) {
+                alert('¡Gracias por suscribirte!');
+                document.getElementById('newsletter-email').value = '';
+            }
+        }
+
+        // Inicializar
+        window.onload = renderFAQs;
+    </script>
+</body>
+</html>

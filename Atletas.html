@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce a los atletas y embajadores de ACE LUXE - Jugadores profesionales que confían en nuestro equipamiento premium para dominar la pista.">
+    <title>Atletas • ACE LUXE</title>
+    
+    <!-- Tailwind CSS (SIN defer) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --lime: #a3e635;
+        }
+        
+        body {
+            font-family: 'Poppins', system_ui, sans-serif;
+        }
+        
+        .hero-athletes {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.75)), 
+                              url('https://images.unsplash.com/photo-1622278647429-71bc97e904e8?auto=format&fit=crop&w=2400&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            min-height: 85vh;
+        }
+        
+        .athlete-card {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .athlete-card:hover {
+            transform: scale(1.05) translateY(-15px);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #a3e635, #67e8f9);
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+
+    <!-- NAVEGACIÓN -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-lime-400 rounded-2xl flex items-center justify-center">
+                    <span class="text-zinc-950 text-3xl font-black">A</span>
+                </div>
+                <div class="text-2xl sm:text-3xl font-bold tracking-tighter">ACE <span class="text-lime-400">LUXE</span></div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="index.html" class="nav-link text-white/80 hover:text-white">TIENDA</a>
+                <a href="Sn.html" class="nav-link text-white/80 hover:text-white">SOBRE NOSOTROS</a>
+                <a href="atletas.html" class="nav-link text-lime-400 font-semibold">ATLETAS</a>
+                <a href="Contacto.html" class="nav-link text-white/80 hover:text-white">CONTACTO</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="index.html" 
+                   class="hidden sm:block px-6 py-3 bg-lime-400 hover:bg-amber-300 text-zinc-950 font-semibold rounded-3xl text-sm transition">
+                    IR A TIENDA
+                </a>
+
+                <button id="hamburger" class="md:hidden text-3xl p-2">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-t border-white/10 py-6">
+            <div class="flex flex-col gap-6 px-6 text-lg font-medium">
+                <a href="index.html" class="mobile-link">TIENDA</a>
+                <a href="Sn.html" class="mobile-link">SOBRE NOSOTROS</a>
+                <a href="atletas.html" class="mobile-link text-lime-400">ATLETAS</a>
+                <a href="Contacto.html" class="mobile-link">CONTACTO</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO ATLETAS -->
+    <section class="hero-athletes flex items-center relative">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 text-center pt-20">
+            <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur px-8 py-3 rounded-3xl mb-8">
+                <span class="text-lime-400">★</span>
+                <span class="uppercase tracking-[3px] text-sm font-medium">NUESTROS CAMPEONES</span>
+            </div>
+            <h1 class="text-5xl sm:text-6xl md:text-7xl font-black tracking-[-5px] leading-none mb-6">
+                ATLETAS QUE<br>DOMINAN CON<br>ACE LUXE
+            </h1>
+            <p class="max-w-xl mx-auto text-lg sm:text-xl text-white/80">
+                Jugadores de élite que confían en nuestro equipamiento para alcanzar su máximo potencial.
+            </p>
+        </div>
+    </section>
+
+    <!-- ATLETAS DESTACADOS -->
+    <section class="py-20 bg-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-5xl font-bold">Nuestros Embajadores</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Atleta 1 -->
+                <div class="athlete-card bg-zinc-900 rounded-3xl overflow-hidden">
+                    <div class="h-80 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-3xl font-bold">Carlos Alcaraz</h3>
+                                <p class="text-lime-400">Campeón de Wimbledon • No. 2 ATP</p>
+                            </div>
+                            <div class="text-4xl">🇪🇸</div>
+                        </div>
+                        <p class="mt-6 text-white/80">
+                            "La Babolat Pure Aero 2026 me da el spin y la potencia que necesito para dominar desde la línea de fondo. ACE LUXE es sinónimo de calidad premium."
+                        </p>
+                        <div class="mt-8 flex gap-4">
+                            <span class="text-xs bg-lime-400/10 text-lime-400 px-4 py-2 rounded-full">Raqueta: Babolat Pure Aero</span>
+                            <span class="text-xs bg-cyan-400/10 text-cyan-400 px-4 py-2 rounded-full">Zapatillas: Nike Vapor</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Atleta 2 -->
+                <div class="athlete-card bg-zinc-900 rounded-3xl overflow-hidden">
+                    <div class="h-80 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-3xl font-bold">Iga Świątek</h3>
+                                <p class="text-lime-400">No. 1 WTA • Campeona Roland Garros</p>
+                            </div>
+                            <div class="text-4xl">🇵🇱</div>
+                        </div>
+                        <p class="mt-6 text-white/80">
+                            "Las Nike Zoom Vapor Lite son las zapatillas más rápidas y cómodas que he usado. Me siento invencible en cada partido con ACE LUXE."
+                        </p>
+                        <div class="mt-8 flex gap-4">
+                            <span class="text-xs bg-cyan-400/10 text-cyan-400 px-4 py-2 rounded-full">Zapatillas: Nike Vapor Lite</span>
+                            <span class="text-xs bg-amber-400/10 text-amber-400 px-4 py-2 rounded-full">Ropa: Lacoste</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Atleta 3 -->
+                <div class="athlete-card bg-zinc-900 rounded-3xl overflow-hidden">
+                    <div class="h-80 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-3xl font-bold">Rafael Nadal</h3>
+                                <p class="text-lime-400">Leyenda del Tenis • 22 Grand Slams</p>
+                            </div>
+                            <div class="text-4xl">🇪🇸</div>
+                        </div>
+                        <p class="mt-6 text-white/80">
+                            "Wilson siempre ha sido mi marca. El control y la estabilidad que ofrecen son incomparables. ACE LUXE representa lo mejor del tenis."
+                        </p>
+                        <div class="mt-8 flex gap-4">
+                            <span class="text-xs bg-orange-400/10 text-orange-400 px-4 py-2 rounded-full">Raqueta: Wilson Clash</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÁS ATLETAS -->
+    <section class="py-20 bg-black">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">Más Embajadores ACE LUXE</h2>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-lime-400">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="Jannik Sinner" class="w-full h-full object-cover">
+                    </div>
+                    <p class="mt-4 font-semibold">Jannik Sinner</p>
+                    <p class="text-sm text-white/60">No. 1 ATP</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-lime-400">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" alt="Aryna Sabalenka" class="w-full h-full object-cover">
+                    </div>
+                    <p class="mt-4 font-semibold">Aryna Sabalenka</p>
+                    <p class="text-sm text-white/60">Top 3 WTA</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-lime-400">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Alexander Zverev" class="w-full h-full object-cover">
+                    </div>
+                    <p class="mt-4 font-semibold">Alexander Zverev</p>
+                    <p class="text-sm text-white/60">Top 5 ATP</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-lime-400">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Coco Gauff" class="w-full h-full object-cover">
+                    </div>
+                    <p class="mt-4 font-semibold">Coco Gauff</p>
+                    <p class="text-sm text-white/60">Campeona US Open</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIAL GLOBAL -->
+    <section class="py-20 bg-zinc-950">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            <div class="text-6xl mb-8">“</div>
+            <p class="text-2xl md:text-3xl leading-tight text-white/90">
+                ACE LUXE no solo me da el mejor equipamiento. Me da la confianza de saber que estoy usando lo mejor que existe en el mercado.
+            </p>
+            <div class="mt-10 flex items-center justify-center gap-4">
+                <div class="w-12 h-12 rounded-full overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="">
+                </div>
+                <div>
+                    <p class="font-semibold">Carlos Alcaraz</p>
+                    <p class="text-sm text-lime-400">Campeón Grand Slam</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-12 gap-10">
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-lime-400 rounded-2xl flex items-center justify-center">
+                        <span class="text-zinc-950 text-4xl font-black">A</span>
+                    </div>
+                    <span class="text-4xl font-black tracking-tighter">ACE LUXE</span>
+                </div>
+                <p class="text-white/70">Equipamiento de tenis premium para quienes aspiran a la grandeza.</p>
+            </div>
+            
+            <div class="col-span-2 md:col-span-2">
+                <h4 class="font-medium text-sm mb-4">EXPLORA</h4>
+                <ul class="space-y-3 text-sm text-white/70">
+                    <li><a href="index.html" class="hover:text-white">Tienda</a></li>
+                    <li><a href="Sn.html" class="hover:text-white">Sobre Nosotros</a></li>
+                    <li><a href="atletas.html" class="hover:text-white">Atletas</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-span-2 md:col-span-3">
+                <h4 class="font-medium text-sm mb-4">NEWSLETTER</h4>
+                <div class="flex">
+                    <input id="newsletter-email" type="email" placeholder="tu@email.com" 
+                           class="bg-zinc-900 border border-white/30 focus:border-lime-400 px-5 py-4 rounded-l-3xl text-sm flex-1 outline-none">
+                    <button onclick="subscribeNewsletter()" 
+                            class="bg-lime-400 text-zinc-950 px-8 rounded-r-3xl font-medium">→</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-white/10 text-xs text-white/50 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>© 2026 ACE LUXE. Todos los derechos reservados.</p>
+            <p class="font-mono text-lime-400">MADE WITH 🔥 FOR CHAMPIONS</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil
+        document.getElementById('hamburger').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletter-email').value.trim();
+            if (email) {
+                alert('¡Gracias por suscribirte! Recibirás contenido exclusivo de nuestros atletas.');
+                document.getElementById('newsletter-email').value = '';
+            }
+        }
+    </script>
+</body>
+</html>

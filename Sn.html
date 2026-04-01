@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce la historia, valores y misión de ACE LUXE - Equipamiento premium de tenis para jugadores que dominan la pista.">
+    <title>Sobre Nosotros • ACE LUXE</title>
+    
+    <!-- Tailwind CSS (SIN defer) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --lime: #a3e635;
+        }
+        
+        body {
+            font-family: 'Poppins', system_ui, sans-serif;
+        }
+        
+        .hero-about {
+            background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.8)), 
+                              url('https://images.unsplash.com/photo-1554068865-24a9a6d8c8c4?auto=format&fit=crop&w=2400&q=80');
+            background-size: cover;
+            background-position: center 40%;
+            min-height: 85vh;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #a3e635, #67e8f9);
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 9999px;
+        }
+        
+        .value-card {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .value-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -15px rgb(163 230 69 / 0.25);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+
+    <!-- NAVEGACIÓN -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-lime-400 rounded-2xl flex items-center justify-center">
+                    <span class="text-zinc-950 text-3xl font-black">A</span>
+                </div>
+                <div class="text-2xl sm:text-3xl font-bold tracking-tighter">ACE <span class="text-lime-400">LUXE</span></div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="index.html" class="nav-link text-white/80 hover:text-white">TIENDA</a>
+                <a href="sobre-nosotros.html" class="nav-link text-lime-400 font-semibold">SOBRE NOSOTROS</a>
+                <a href="atletas.html" class="nav-link text-white/80 hover:text-white">ATLETAS</a>
+                <a href="Contacto.html" class="nav-link text-white/80 hover:text-white">CONTACTO</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="index.html" 
+                   class="hidden sm:block px-6 py-3 bg-lime-400 hover:bg-amber-300 text-zinc-950 font-semibold rounded-3xl text-sm transition">
+                    IR A TIENDA
+                </a>
+
+                <button id="hamburger" class="md:hidden text-3xl p-2">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-t border-white/10 py-6">
+            <div class="flex flex-col gap-6 px-6 text-lg font-medium">
+                <a href="index.html" class="mobile-link">TIENDA</a>
+                <a href="sobre-nosotros.html" class="mobile-link text-lime-400">SOBRE NOSOTROS</a>
+                <a href="atletas.html" class="mobile-link">ATLETAS</a>
+                <a href="Contacto.html" class="mobile-link">CONTACTO</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-about flex items-center relative">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 text-center pt-20">
+            <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur px-8 py-3 rounded-3xl mb-8">
+                <span class="text-lime-400">●</span>
+                <span class="uppercase tracking-[3px] text-sm font-medium">DESDE 2024</span>
+            </div>
+            <h1 class="text-5xl sm:text-6xl md:text-7xl font-black tracking-[-5px] leading-none mb-6">
+                ELEGANCIA.<br>DESEMPEÑO.<br>DOMINIO.
+            </h1>
+            <p class="max-w-xl mx-auto text-lg sm:text-xl text-white/80">
+                No vendemos solo equipo de tenis.<br>
+                Creamos experiencias para quienes viven el tenis con pasión absoluta.
+            </p>
+        </div>
+    </section>
+
+    <!-- HISTORIA -->
+    <section class="py-20 bg-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-7">
+                    <span class="text-lime-400 tracking-[3px] text-sm">NUESTRA HISTORIA</span>
+                    <h2 class="text-4xl sm:text-5xl font-bold mt-4 leading-tight">Nacimos para elevar el tenis</h2>
+                    <div class="mt-10 text-lg text-white/80 space-y-6">
+                        <p>
+                            ACE LUXE nació en 2024 con una visión clara: ofrecer a los jugadores más exigentes el equipamiento más avanzado, elegante y de mejor rendimiento del mundo.
+                        </p>
+                        <p>
+                            No somos una tienda convencional. Somos apasionados del tenis que seleccionamos cuidadosamente cada producto para que solo llegue a tus manos lo mejor de lo mejor.
+                        </p>
+                    </div>
+                </div>
+                <div class="md:col-span-5">
+                    <img src="https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=800&q=80" 
+                         alt="Tenis de alto rendimiento" 
+                         class="rounded-3xl w-full shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALORES -->
+    <section class="py-20 bg-black">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <span class="text-lime-400 tracking-[3px] text-sm">LO QUE NOS DEFINE</span>
+                <h2 class="text-4xl sm:text-5xl font-bold mt-4">Nuestros Valores</h2>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="value-card bg-zinc-900 p-8 rounded-3xl">
+                    <div class="w-16 h-16 bg-lime-400/10 rounded-2xl flex items-center justify-center text-4xl mb-6">👑</div>
+                    <h3 class="text-2xl font-semibold mb-3">Excelencia</h3>
+                    <p class="text-white/70">Solo las mejores marcas: Babolat, Wilson, Yonex, Nike, ASICS y Head.</p>
+                </div>
+                
+                <div class="value-card bg-zinc-900 p-8 rounded-3xl">
+                    <div class="w-16 h-16 bg-lime-400/10 rounded-2xl flex items-center justify-center text-4xl mb-6">🌱</div>
+                    <h3 class="text-2xl font-semibold mb-3">Sostenibilidad</h3>
+                    <p class="text-white/70">Materiales reciclados y procesos de fabricación responsables.</p>
+                </div>
+                
+                <div class="value-card bg-zinc-900 p-8 rounded-3xl">
+                    <div class="w-16 h-16 bg-lime-400/10 rounded-2xl flex items-center justify-center text-4xl mb-6">❤️</div>
+                    <h3 class="text-2xl font-semibold mb-3">Pasión</h3>
+                    <p class="text-white/70">Somos jugadores primero. Entendemos cada punto como tú.</p>
+                </div>
+                
+                <div class="value-card bg-zinc-900 p-8 rounded-3xl">
+                    <div class="w-16 h-16 bg-lime-400/10 rounded-2xl flex items-center justify-center text-4xl mb-6">✨</div>
+                    <h3 class="text-2xl font-semibold mb-3">Elegancia</h3>
+                    <p class="text-white/70">Cada detalle cuenta, desde el empaque hasta la experiencia completa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISIÓN Y MISIÓN -->
+    <section class="py-20 bg-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-zinc-900 rounded-3xl p-10">
+                    <h3 class="text-3xl font-bold mb-6 text-lime-400">Nuestra Visión</h3>
+                    <p class="text-xl leading-relaxed text-white/80">
+                        Convertirnos en la referencia mundial para el jugador de tenis que busca no solo ganar, sino dominar con estilo, elegancia y tecnología de vanguardia.
+                    </p>
+                </div>
+                <div class="bg-zinc-900 rounded-3xl p-10">
+                    <h3 class="text-3xl font-bold mb-6 text-lime-400">Nuestra Misión</h3>
+                    <p class="text-xl leading-relaxed text-white/80">
+                        Proporcionar el equipamiento premium más exclusivo del mercado, acompañado de una experiencia de compra excepcional y un servicio personalizado.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="py-20 bg-black text-center">
+        <div class="max-w-2xl mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-6">Jugamos para ti</h2>
+            <p class="text-lg text-white/80">
+                Cada producto que ofrecemos ha sido probado y seleccionado por jugadores apasionados.<br>
+                Porque en ACE LUXE no solo vendemos tenis… lo vivimos.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-12 gap-10">
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-lime-400 rounded-2xl flex items-center justify-center">
+                        <span class="text-zinc-950 text-4xl font-black">A</span>
+                    </div>
+                    <span class="text-4xl font-black tracking-tighter">ACE LUXE</span>
+                </div>
+                <p class="text-white/70 max-w-md">Equipamiento de tenis premium para quienes aspiran a la grandeza en cada punto.</p>
+            </div>
+            
+            <div class="col-span-2 md:col-span-2">
+                <h4 class="font-medium text-sm mb-4">EXPLORA</h4>
+                <ul class="space-y-3 text-sm text-white/70">
+                    <li><a href="index.html" class="hover:text-white">Tienda</a></li>
+                    <li><a href="sobre-nosotros.html" class="hover:text-white">Sobre Nosotros</a></li>
+                    <li><a href="atletas.html" class="hover:text-white">Atletas</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-span-2 md:col-span-3">
+                <h4 class="font-medium text-sm mb-4">NEWSLETTER</h4>
+                <div class="flex">
+                    <input id="newsletter-email" type="email" placeholder="tu@email.com" 
+                           class="bg-zinc-900 border border-white/30 focus:border-lime-400 px-5 py-4 rounded-l-3xl text-sm flex-1 outline-none">
+                    <button onclick="subscribeNewsletter()" 
+                            class="bg-lime-400 text-zinc-950 px-8 rounded-r-3xl font-medium">→</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-white/10 text-xs text-white/50 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>© 2026 ACE LUXE. Todos los derechos reservados.</p>
+            <p class="font-mono text-lime-400">MADE WITH 🔥 FOR CHAMPIONS</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil
+        document.getElementById('hamburger').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletter-email').value.trim();
+            if (email) {
+                alert('¡Gracias! Te hemos enviado un correo de bienvenida con 10% OFF.');
+                document.getElementById('newsletter-email').value = '';
+            }
+        }
+    </script>
+</body>
+</html>

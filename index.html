@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ACE LUXE - Tienda premium de tenis 2026. Raquetas, zapatillas y accesorios de élite.">
+    <title>ACE LUXE • Tienda Premium de Tenis</title>
+    
+    <script src="https://cdn.tailwindcss.com" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --lime: #a3e635;
+        }
+        
+        body {
+            font-family: 'Poppins', system_ui, sans-serif;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)), 
+                              url('https://images.unsplash.com/photo-1622278647429-71bc97e904e8?auto=format&fit=crop&w=2400&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            min-height: 100vh;
+        }
+        
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .product-card:hover {
+            transform: scale(1.04) translateY(-12px);
+        }
+        
+        .product-img {
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.12);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--lime);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        /* Modal responsivo */
+        #cart-modal .modal-content {
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        @media (max-width: 640px) {
+            .hero-bg h1 {
+                font-size: 3.5rem;
+                line-height: 1;
+            }
+            .product-card img {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+
+    <!-- NAVEGACIÓN -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-lime-400 rounded-2xl flex items-center justify-center flex-shrink-0">
+                    <span class="text-zinc-950 text-3xl font-black">A</span>
+                </div>
+                <div class="text-2xl sm:text-3xl font-bold tracking-tighter">ACE <span class="text-lime-400">LUXE</span></div>
+            </div>
+
+            <!-- Menú Desktop -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#raquetas" class="nav-link text-white/80 hover:text-white">RAQUETAS</a>
+                <a href="#zapatillas" class="nav-link text-white/80 hover:text-white">ZAPATILLAS</a>
+                <a href="#accesorios" class="nav-link text-white/80 hover:text-white">ACCESORIOS</a>
+                <a href="#ropa" class="nav-link text-white/80 hover:text-white">ROPA</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="Carrito.html"  
+                id="cart-btn" 
+                class="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-2.5 rounded-3xl text-sm font-medium transition">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="cart-count" class="font-mono text-lime-400">0</span>
+                </a>
+                
+                <button onclick="document.getElementById('raquetas').scrollIntoView({behavior:'smooth'})" 
+                        class="hidden sm:block px-6 py-3 bg-lime-400 hover:bg-amber-300 text-zinc-950 font-semibold rounded-3xl text-sm transition">
+                    COMPRAR
+                </button>
+
+                <button id="hamburger" class="md:hidden text-3xl p-2" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-t border-white/10 py-6">
+            <div class="flex flex-col gap-6 px-6 text-lg font-medium">
+                <a href="#raquetas" class="mobile-link py-2">RAQUETAS</a>
+                <a href="#zapatillas" class="mobile-link py-2">ZAPATILLAS</a>
+                <a href="#accesorios" class="mobile-link py-2">PELOTAS &amp; ACCESORIOS</a>
+                <a href="#ropa" class="mobile-link py-2">ROPA</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-bg flex items-center relative">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 text-center pt-20 pb-16">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-6 py-2 rounded-3xl text-xs tracking-widest mb-6">
+                TEMPORADA 2026 • PRO COLLECTION
+            </div>
+            <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-[-4px] leading-none mb-6">
+                DOMINA<br>LA PISTA
+            </h1>
+            <p class="text-lg sm:text-xl md:text-2xl text-white/80 max-w-xl mx-auto">
+                Equipamiento premium para los que juegan para dominar.
+            </p>
+            
+            <div class="mt-10">
+                <button onclick="document.getElementById('raquetas').scrollIntoView({behavior:'smooth'})" 
+                        class="px-10 sm:px-14 py-5 sm:py-6 bg-white text-zinc-950 font-bold text-lg rounded-3xl hover:scale-105 transition">
+                    EXPLORAR COLECCIÓN
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- RAQUETAS -->
+        <section id="raquetas" class="py-16 sm:py-24 bg-zinc-950">
+            <div class="max-w-screen-2xl mx-auto px-4 sm:px-6">
+                <div class="text-center sm:text-left mb-10">
+                    <span class="text-lime-400 text-sm tracking-[3px]">PRO SERIES</span>
+                    <h2 class="text-4xl sm:text-5xl font-bold mt-2">Raquetas Élite</h2>
+                </div>
+                <div id="raquetas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ZAPATILLAS -->
+        <section id="zapatillas" class="py-16 sm:py-24 bg-black">
+            <div class="max-w-screen-2xl mx-auto px-4 sm:px-6">
+                <div class="text-center sm:text-left mb-10">
+                    <span class="text-cyan-400 text-sm tracking-[3px]">SPEED &amp; COMFORT</span>
+                    <h2 class="text-4xl sm:text-5xl font-bold mt-2">Zapatillas de Campeón</h2>
+                </div>
+                <div id="zapatillas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ACCESORIOS -->
+        <section id="accesorios" class="py-16 sm:py-24 bg-zinc-950">
+            <div class="max-w-screen-2xl mx-auto px-4 sm:px-6">
+                <div class="text-center sm:text-left mb-10">
+                    <span class="text-orange-400 text-sm tracking-[3px]">ESSENTIALS</span>
+                    <h2 class="text-4xl sm:text-5xl font-bold mt-2">Pelotas &amp; Accesorios</h2>
+                </div>
+                <div id="accesorios-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ROPA -->
+        <section id="ropa" class="py-16 sm:py-24 bg-black">
+            <div class="max-w-screen-2xl mx-auto px-4 sm:px-6">
+                <div class="text-center sm:text-left mb-10">
+                    <span class="text-amber-400 text-sm tracking-[3px]">COURT STYLE</span>
+                    <h2 class="text-4xl sm:text-5xl font-bold mt-2">Ropa Premium</h2>
+                </div>
+                <div id="ropa-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-12 gap-10">
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-lime-400 rounded-2xl flex items-center justify-center">
+                        <span class="text-zinc-950 text-4xl font-black">A</span>
+                    </div>
+                    <span class="text-4xl font-black tracking-tighter">ACE LUXE</span>
+                </div>
+                <p class="text-white/70">Equipamiento de tenis de lujo para los que aspiran a la grandeza.</p>
+            </div>
+            
+            <div class="col-span-2 md:col-span-2">
+                <h4 class="font-medium text-sm mb-4">TIENDA</h4>
+                <ul class="space-y-3 text-sm text-white/70">
+                    <li><a href="#raquetas" class="hover:text-white">Raquetas</a></li>
+                    <li><a href="#zapatillas" class="hover:text-white">Zapatillas</a></li>
+                    <li><a href="#accesorios" class="hover:text-white">Accesorios</a></li>
+                    <li><a href="#ropa" class="hover:text-white">Ropa</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-span-2 md:col-span-2">
+                <h4 class="font-medium text-sm mb-4">EMPRESA</h4>
+                <ul class="space-y-3 text-sm text-white/70">
+                    <li><a href="Sn.html" class="hover:text-white">Sobre Nosotros</a></li>
+                    <li><a href="Atletas.html" class="hover:text-white">Atletas</a></li>
+                    <li><a href="Contacto.html" class="hover:text-white">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-span-2 md:col-span-3">
+                <h4 class="font-medium text-sm mb-4">NEWSLETTER</h4>
+                <div class="flex">
+                    <input id="newsletter-email" type="email" placeholder="tu@email.com" 
+                           class="bg-zinc-900 border border-white/30 focus:border-lime-400 px-5 py-4 rounded-l-3xl text-sm flex-1 outline-none">
+                    <button onclick="subscribeNewsletter()" 
+                            class="bg-lime-400 text-zinc-950 px-8 rounded-r-3xl font-medium">→</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-white/10 text-xs text-white/50 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>© 2026 ACE LUXE. Todos los derechos reservados.</p>
+            <p class="font-mono text-center">MADE WITH 🔥 FOR CHAMPIONS</p>
+        </div>
+    </footer>
+
+    <!-- CARRITO FLOTANTE -->
+    <div onclick="toggleCart()" 
+         class="fixed bottom-6 right-6 bg-zinc-900 border border-lime-400/30 hover:border-lime-400 rounded-3xl px-5 py-4 flex items-center gap-3 cursor-pointer shadow-2xl z-50">
+        <i class="fa-solid fa-bag-shopping text-2xl"></i>
+        <div>
+            <div class="text-[10px] tracking-widest text-white/60">CARRITO</div>
+            <div id="cart-count-float" class="text-2xl font-bold text-lime-400 font-mono">0</div>
+        </div>
+    </div>
+
+    <!-- MODAL CARRITO MEJORADO -->
+<div id="cart-modal" class="hidden fixed inset-0 bg-black/90 z-[9999] flex items-end md:items-center justify-center p-4">
+    <div onclick="event.stopImmediatePropagation()" 
+         class="modal-content bg-zinc-900 w-full max-w-lg md:max-w-xl rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+        
+        <!-- Header -->
+        <div class="px-6 py-5 border-b border-white/10 flex justify-between items-center flex-shrink-0">
+            <h3 class="text-2xl font-semibold">Tu Carrito</h3>
+            <button onclick="toggleCart()" class="text-4xl text-white/60 hover:text-white">×</button>
+        </div>
+        
+        <!-- Contenido con productos -->
+        <div id="cart-items" class="flex-1 overflow-auto p-6 space-y-6">
+            <!-- JS llena aquí -->
+        </div>
+        
+        <!-- Footer -->
+        <div class="p-6 border-t border-white/10 bg-black flex-shrink-0">
+            <div class="flex justify-between items-center text-xl mb-6">
+                <span class="text-white/70">Total</span>
+                <span id="cart-total" class="font-bold font-mono text-3xl">$0</span>
+            </div>
+            <button onclick="checkout()" 
+                    class="w-full py-6 bg-lime-400 hover:bg-amber-300 text-zinc-950 font-bold text-lg rounded-3xl transition">
+                FINALIZAR COMPRA
+            </button>
+            <p onclick="toggleCart()" class="text-center mt-4 text-sm text-white/50 hover:text-white cursor-pointer">
+                Seguir comprando
+            </p>
+        </div>
+    </div>
+</div>
+
+    <script>
+const products = [
+    { id:1, category:"raqueta", name:"Babolat Pure Aero 98 2026", price:289, img:"https://picsum.photos/id/1015/800/800", desc:"Spin extremo" },
+    { id:2, category:"raqueta", name:"Wilson Clash 100 v3", price:259, img:"https://picsum.photos/id/160/800/800", desc:"Máximo confort" },
+    { id:3, category:"raqueta", name:"Yonex EZONE 100", price:279, img:"https://picsum.photos/id/201/800/800", desc:"Potencia isométrica" },
+    { id:4, category:"raqueta", name:"Head Speed Pro", price:269, img:"https://picsum.photos/id/237/800/800", desc:"Auxetic 2.0" },
+    { id:5, category:"zapatilla", name:"Nike Zoom Vapor 12", price:159, img:"https://picsum.photos/id/29/800/800", desc:"Velocidad explosiva" },
+    { id:6, category:"zapatilla", name:"ASICS Gel-Resolution X", price:169, img:"https://picsum.photos/id/251/800/800", desc:"Estabilidad" },
+    { id:7, category:"zapatilla", name:"Adidas Ubersonic 5", price:149, img:"https://picsum.photos/id/30/800/800", desc:"Agilidad" },
+    { id:8, category:"accesorio", name:"Wilson US Open 4-Pack", price:22, img:"https://picsum.photos/id/1016/800/800", desc:"Pelotas oficiales" },
+    { id:9, category:"accesorio", name:"Head Prestige Bag", price:109, img:"https://picsum.photos/id/180/800/800", desc:"Bolsa pro" },
+    { id:10, category:"ropa", name:"Lacoste Sport Polo", price:95, img:"https://picsum.photos/id/251/800/800", desc:"Estilo clásico" },
+    { id:11, category:"ropa", name:"Nike Dri-FIT Shorts", price:69, img:"https://picsum.photos/id/29/800/800", desc:"Transpirable" }
+];
+
+// IMPORTANTE: ahora sí persiste
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+// Guardar carrito
+function saveCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+// Render productos
+function renderProducts() {
+    const groups = {
+        raquetas: products.filter(p => p.category === "raqueta"),
+        zapatillas: products.filter(p => p.category === "zapatilla"),
+        accesorios: products.filter(p => p.category === "accesorio"),
+        ropa: products.filter(p => p.category === "ropa")
+    };
+
+    Object.keys(groups).forEach(key => {
+        const container = document.getElementById(key + '-grid');
+        if (!container) return;
+        
+        container.innerHTML = groups[key].map(p => `
+            <div class="product-card bg-zinc-900 rounded-3xl overflow-hidden cursor-pointer" onclick="addToCart(${p.id})">
+                <img src="${p.img}" class="product-img w-full h-64 object-cover">
+                <div class="p-5">
+                    <p class="font-medium">${p.name}</p>
+                    <p class="text-xs text-white/60">${p.desc}</p>
+                    <div class="flex justify-between mt-4">
+                        <span class="text-2xl text-lime-400">$${p.price}</span>
+                        <button onclick="event.stopPropagation(); addToCart(${p.id})"
+                            class="bg-white text-black px-4 py-2 rounded-xl">
+                            AÑADIR
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    });
+}
+
+
+// Agregar al carrito
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+
+    const existing = cart.find(i => i.id === id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+
+    saveCart();
+    updateCartUI();
+
+    // Toast
+    const toast = document.createElement('div');
+    toast.className = 'fixed bottom-24 right-4 bg-lime-400 text-black px-6 py-3 rounded-3xl';
+    toast.innerHTML = `✓ ${product.name}`;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2000);
+}
+
+// UI contador
+function updateCartUI() {
+    const count = cart.reduce((acc, item) => acc + item.quantity, 0);
+
+    document.getElementById('cart-count').textContent = count;
+    document.getElementById('cart-count-float').textContent = count;
+}
+
+// Modal
+function renderCartModal() {
+    const container = document.getElementById('cart-items');
+    container.innerHTML = '';
+    let total = 0;
+
+    if (cart.length === 0) {
+        container.innerHTML = `
+            <div class="text-center py-16 text-white/40">
+                <i class="fa-solid fa-bag-shopping text-7xl mb-6"></i>
+                <p class="text-xl">Tu carrito está vacío</p>
+            </div>`;
+        document.getElementById('cart-total').textContent = '$0';
+        return;
+    }
+
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        const div = document.createElement('div');
+        div.className = "flex gap-5 bg-zinc-800 rounded-2xl p-4";
+        div.innerHTML = `
+            <img src="${item.img}" class="w-20 h-20 object-cover rounded-xl" alt="${item.name}">
+            
+            <div class="flex-1">
+                <p class="font-medium leading-tight">${item.name}</p>
+                <p class="text-xs text-white/60">${item.desc}</p>
+                
+                <div class="flex items-center justify-between mt-4">
+                    <div class="flex items-center gap-3">
+                        <button onclick="changeQuantity(${index}, -1)" 
+                                class="w-8 h-8 flex items-center justify-center border border-white/40 rounded-xl hover:bg-white/10">-</button>
+                        <span class="font-mono w-8 text-center">${item.quantity}</span>
+                        <button onclick="changeQuantity(${index}, 1)" 
+                                class="w-8 h-8 flex items-center justify-center border border-white/40 rounded-xl hover:bg-white/10">+</button>
+                    </div>
+                    
+                    <div class="text-right">
+                        <p class="font-bold text-lg">$${itemTotal}</p>
+                        <button onclick="removeFromCart(${index}); event.stopImmediatePropagation()" 
+                                class="text-red-400 text-xs mt-1 hover:text-red-500">Eliminar</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+
+    document.getElementById('cart-total').textContent = `$${total}`;
+}
+// Abrir/cerrar modal
+function toggleCart() {
+    const modal = document.getElementById('cart-modal');
+    modal.classList.toggle('hidden');
+    renderCartModal();
+}
+
+// Checkout
+function checkout() {
+    if (cart.length === 0) return;
+
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+    alert(`Total: $${total}`);
+
+    cart = [];
+    saveCart();
+    updateCartUI();
+    toggleCart();
+}
+
+// Newsletter
+function subscribeNewsletter() {
+    alert("Gracias por suscribirte");
+}
+
+// Init
+function init() {
+    cart = JSON.parse(localStorage.getItem('cart')) || [];
+    renderProducts();
+    updateCartUI();
+}
+
+window.onload = init;
+</script>
+</body>
+</html>

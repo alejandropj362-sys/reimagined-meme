@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Revisa y gestiona tu carrito de compras en ACE LUXE - Tienda premium de tenis.">
+    <title>Carrito de Compras • ACE LUXE</title>
+    
+    <script src="https://cdn.tailwindcss.com" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --lime: #a3e635;
+        }
+        
+        body {
+            font-family: 'Poppins', system_ui, sans-serif;
+        }
+        
+        .cart-item {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen">
+
+    <!-- NAVEGACIÓN -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-lime-400 rounded-2xl flex items-center justify-center">
+                    <span class="text-zinc-950 text-3xl font-black">A</span>
+                </div>
+                <div class="text-2xl sm:text-3xl font-bold tracking-tighter">ACE <span class="text-lime-400">LUXE</span></div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="index.html" class="nav-link text-white/80 hover:text-white">TIENDA</a>
+                <a href="sobre-nosotros.html" class="nav-link text-white/80 hover:text-white">SOBRE NOSOTROS</a>
+                <a href="atletas.html" class="nav-link text-white/80 hover:text-white">ATLETAS</a>
+                <a href="carrito.html" class="nav-link text-lime-400 font-semibold">CARRITO</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="window.location.href='index.html'" 
+                        class="px-6 py-3 bg-lime-400 hover:bg-amber-300 text-zinc-950 font-semibold rounded-3xl text-sm transition">
+                    SEGUIR COMPRANDO
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL DEL CARRITO -->
+    <main class="pt-24 pb-20 max-w-screen-2xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row gap-12">
+            
+            <!-- Lista de productos -->
+            <div class="flex-1">
+                <h1 class="text-4xl font-bold mb-10">Tu Carrito de Compras</h1>
+                
+                <div id="cart-items" class="space-y-8">
+                    <!-- Generado con JavaScript -->
+                </div>
+            </div>
+
+            <!-- Resumen del pedido -->
+            <div class="lg:w-96">
+                <div class="bg-zinc-900 rounded-3xl p-8 sticky top-24">
+                    <h2 class="text-2xl font-semibold mb-8">Resumen del Pedido</h2>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between text-lg">
+                            <span class="text-white/70">Subtotal</span>
+                            <span id="subtotal" class="font-mono">$0</span>
+                        </div>
+                        <div class="flex justify-between text-lg">
+                            <span class="text-white/70">Envío</span>
+                            <span class="text-lime-400">Gratis</span>
+                        </div>
+                        <div class="h-px bg-white/10 my-4"></div>
+                        <div class="flex justify-between text-2xl font-bold">
+                            <span>Total</span>
+                            <span id="total" class="font-mono text-lime-400">$0</span>
+                        </div>
+                    </div>
+
+                    <button onclick="checkout()" 
+                            class="w-full py-6 bg-lime-400 hover:bg-amber-300 text-zinc-950 font-bold text-xl rounded-3xl transition mb-4">
+                        FINALIZAR COMPRA
+                    </button>
+                    
+                    <button onclick="window.location.href='index.html'" 
+                            class="w-full py-6 border border-white/30 hover:border-white font-medium rounded-3xl transition">
+                        Seguir Comprando
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-12 gap-10">
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-lime-400 rounded-2xl flex items-center justify-center">
+                        <span class="text-zinc-950 text-4xl font-black">A</span>
+                    </div>
+                    <span class="text-4xl font-black tracking-tighter">ACE LUXE</span>
+                </div>
+                <p class="text-white/70">Equipamiento de tenis premium para quienes aspiran a la grandeza.</p>
+            </div>
+            
+            <div class="col-span-2 md:col-span-2">
+                <h4 class="font-medium text-sm mb-4">EXPLORA</h4>
+                <ul class="space-y-3 text-sm text-white/70">
+                    <li><a href="index.html" class="hover:text-white">Tienda</a></li>
+                    <li><a href="sobre-nosotros.html" class="hover:text-white">Sobre Nosotros</a></li>
+                    <li><a href="atletas.html" class="hover:text-white">Atletas</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-span-2 md:col-span-3">
+                <h4 class="font-medium text-sm mb-4">NEWSLETTER</h4>
+                <div class="flex">
+                    <input id="newsletter-email" type="email" placeholder="tu@email.com" 
+                           class="bg-zinc-900 border border-white/30 focus:border-lime-400 px-5 py-4 rounded-l-3xl text-sm flex-1 outline-none">
+                    <button onclick="subscribeNewsletter()" 
+                            class="bg-lime-400 text-zinc-950 px-8 rounded-r-3xl font-medium">→</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-white/10 text-xs text-white/50 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>© 2026 ACE LUXE. Todos los derechos reservados.</p>
+            <p class="font-mono">MADE WITH 🔥 FOR CHAMPIONS</p>
+        </div>
+    </footer>
+
+    <script>
+        // Leer el carrito desde localStorage (lo que se agregó en index.html)
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-20">
+                        <i class="fa-solid fa-bag-shopping text-7xl text-white/30 mb-6"></i>
+                        <p class="text-2xl font-medium">Tu carrito está vacío</p>
+                        <button onclick="window.location.href='index.html'" 
+                                class="mt-8 px-10 py-4 bg-lime-400 text-zinc-950 rounded-3xl font-semibold">
+                            Ir a la Tienda
+                        </button>
+                    </div>`;
+                updateTotals();
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+
+                const div = document.createElement('div');
+                div.className = "cart-item flex flex-col sm:flex-row gap-6 bg-zinc-900 rounded-3xl p-6";
+                div.innerHTML = `
+                    <img src="${item.img}" alt="${item.name}" class="w-full sm:w-40 h-40 object-cover rounded-2xl">
+                    
+                    <div class="flex-1">
+                        <div class="flex justify-between">
+                            <div>
+                                <h3 class="font-semibold text-xl">${item.name}</h3>
+                                <p class="text-white/60 text-sm mt-1">${item.desc}</p>
+                            </div>
+                            <button onclick="removeFromCart(${index})" class="text-red-400 hover:text-red-500">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-8">
+                            <div class="flex items-center gap-4">
+                                <button onclick="changeQuantity(${index}, -1)" 
+                                        class="w-10 h-10 flex items-center justify-center border border-white/30 hover:border-white rounded-2xl">-</button>
+                                <span class="font-mono text-xl w-8 text-center">${item.quantity}</span>
+                                <button onclick="changeQuantity(${index}, 1)" 
+                                        class="w-10 h-10 flex items-center justify-center border border-white/30 hover:border-white rounded-2xl">+</button>
+                            </div>
+                            
+                            <div class="text-right">
+                                <p class="text-2xl font-bold">$${itemTotal}</p>
+                                <p class="text-xs text-white/50">$${item.price} c/u</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+
+            updateTotals();
+        }
+
+        function changeQuantity(index, delta) {
+            if (!cart[index]) return;
+            cart[index].quantity = Math.max(1, cart[index].quantity + delta);
+            renderCart();
+            saveCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCart();
+            saveCart();
+        }
+
+        function updateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+            document.getElementById('subtotal').textContent = `$${subtotal}`;
+            document.getElementById('total').textContent = `$${subtotal}`;
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            const total = cart.reduce((sum, item) => sum + item.price * (item.quantity || 1), 0);
+            alert(`¡Compra realizada con éxito!\n\nTotal: $${total}\n\nGracias por comprar en ACE LUXE`);
+            cart = [];
+            saveCart();
+            renderCart();
+        }
+
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletter-email').value.trim();
+            if (email) {
+                alert('¡Gracias por suscribirte!');
+                document.getElementById('newsletter-email').value = '';
+            }
+        }
+
+        // Inicializar
+        window.onload = () => {
+            renderCart();
+        };
+    </script>
+</body>
+</html>
